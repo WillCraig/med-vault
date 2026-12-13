@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # GitHub-hosted macOS runner. Pinned macos-26 is not assumed available;
+    # macos-latest (Xcode 26+ image) is used, and the Xcode 26 toolchain is
+    # selected below when present so the iOS 26 target builds against the
+    # iOS 26 SDK.
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 26 toolchain when available
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app || true
+          XCODE26="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort | tail -n 1 || true)"
+          if [ -n "${XCODE26}" ]; then
+            echo "Selecting ${XCODE26}"
+            sudo xcode-select -s "${XCODE26}/Contents/Developer"
+          else
+            echo "No Xcode_26*.app found; keeping the runner default toolchain."
+          fi
+          xcodebuild -version
+          xcodebuild -showsdks | grep -E '^iOS ' || true
+
+      - name: No-network lint gate
+        shell: bash
+        run: bash ci/no-network-lint.sh
+
+      - name: Build for iOS Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project MedVault.xcodeproj \
+            -scheme MedVault \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Run unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIM_NAME="$(xcrun simctl list devices available | grep -oE 'iPhone [0-9][^ (]*' | head -n 1 | sed 's/[[:space:]]*$//')"
+          if [ -z "${SIM_NAME}" ]; then
+            echo "::error::No available iPhone simulator found on this runner."
+            xcrun simctl list devices available || true
+            exit 1
+          fi
+          echo "Using simulator: ${SIM_NAME}"
+          xcodebuild test \
+            -project MedVault.xcodeproj \
+            -scheme MedVault \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,name=${SIM_NAME}" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -only-testing:MedVaultTests
+          # SecurityRegression suite is non-skippable (SPEC): run it on its
+          # own and fail the build if zero security tests execute.
+          xcodebuild test \
+            -project MedVault.xcodeproj \
+            -scheme MedVault \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,name=${SIM_NAME}" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -only-testing:SecurityRegressionTests \
+            2>&1 | tee "$RUNNER_TEMP/security-tests.log"
+          if ! grep -Eq 'Executed [1-9][0-9]* tests' "$RUNNER_TEMP/security-tests.log"; then
+            echo "::error::SecurityRegression suite executed 0 tests. Refusing to pass (empty-plan guard)."
+            exit 1
+          fi
+          echo "SecurityRegression guard: at least one security test executed."

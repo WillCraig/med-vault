@@ -1,0 +1,26 @@
+{
+  "configurations": [
+    {
+      "id": "9E37A2B54C4D4E0F9A100002",
+      "name": "Configuration 1",
+      "options": {}
+    }
+  ],
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:MedVault.xcodeproj",
+        "identifier": "D03F4E2510EA83AB08B4061D",
+        "name": "MedVaultTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:MedVault.xcodeproj",
+        "identifier": "3974FBE44C5E00F960CE1929",
+        "name": "MedVaultUITests"
+      }
+    }
+  ],
+  "version": 1
+}

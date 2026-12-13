@@ -1,0 +1,744 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+		4E572DD47098A81FD8119E57 /* MedVaultApp.swift */ = {isa = PBXFileReference; path = MedVaultApp.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		167D3D75F65F2D3B2AA3C19C /* RootView.swift */ = {isa = PBXFileReference; path = RootView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		D7E85BCE4D54DB83AD3C3FEF /* LockGateView.swift */ = {isa = PBXFileReference; path = LockGateView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		DBA6AD55B4A15BE2AEF32B86 /* TodayView.swift */ = {isa = PBXFileReference; path = TodayView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */ = {isa = PBXFileReference; path = VaultInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		3907B66E35CDBC5AEC3D3729 /* StoreInfo.swift */ = {isa = PBXFileReference; path = StoreInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		FC6A89CD257CC9F0BD1CFD4B /* DomainInfo.swift */ = {isa = PBXFileReference; path = DomainInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		8CE0D93F8D63AE3585AA66AF /* SchedulerInfo.swift */ = {isa = PBXFileReference; path = SchedulerInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		CBD3EC14CCEFBB8DF1AB98C7 /* ExportInfo.swift */ = {isa = PBXFileReference; path = ExportInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		15B36FD60AA3D6CB3CCE14FF /* Assets.xcassets */ = {isa = PBXFileReference; path = Assets.xcassets; sourceTree = "<group>"; lastKnownFileType = folder.assetcatalog; };
+
+		84C3E35D56C9BD1FF51FFB34 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; lastKnownFileType = text.xml; };
+
+		1EDBA645CF8650E3E0C6EC2C /* Info.plist */ = {isa = PBXFileReference; path = Info.plist; sourceTree = "<group>"; lastKnownFileType = text.plist.xml; };
+
+		E91B09E7D7D0D090AD3C50A9 /* MedVaultTests.swift */ = {isa = PBXFileReference; path = MedVaultTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		6BC9A4048C9F513CC06D4E32 /* MedVaultUITests.swift */ = {isa = PBXFileReference; path = MedVaultUITests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		CB3D48F1BBF855C6BD8749E5 /* SecurityRegressionTests.swift */ = {isa = PBXFileReference; path = SecurityRegressionTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+
+		B88899D63AF121A5E3FF15C7 /* System/Library/Frameworks/XCTest.framework */ = {isa = PBXFileReference; path = "System/Library/Frameworks/XCTest.framework"; sourceTree = SDKROOT; lastKnownFileType = wrapper.framework; };
+
+		6CFA8858CE6757FCD2F6686C /* TestPlans/SecurityRegression.xctestplan */ = {isa = PBXFileReference; name = SecurityRegression.xctestplan; path = TestPlans/SecurityRegression.xctestplan; sourceTree = "<group>"; lastKnownFileType = text.json; };
+
+		FA4F545A656698EF16CB3172 /* TestPlans/MedVault.xctestplan */ = {isa = PBXFileReference; name = MedVault.xctestplan; path = TestPlans/MedVault.xctestplan; sourceTree = "<group>"; lastKnownFileType = text.json; };
+
+		7BB1047F535609A9F5A41FFC /* MedVaultApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E572DD47098A81FD8119E57 /* MedVaultApp.swift */; };
+
+		EF76621C13177DA838E3AD4B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 167D3D75F65F2D3B2AA3C19C /* RootView.swift */; };
+
+		CA9C0A282B2BBA54A78950F3 /* LockGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E85BCE4D54DB83AD3C3FEF /* LockGateView.swift */; };
+
+		93816323E1CEA91695BA73F3 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA6AD55B4A15BE2AEF32B86 /* TodayView.swift */; };
+
+		10E7905E84461753B753906B /* VaultInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */; };
+
+		69FD0880455BADC6FAE810F4 /* StoreInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3907B66E35CDBC5AEC3D3729 /* StoreInfo.swift */; };
+
+		AB40AC59934C4EAC764D2F4C /* DomainInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6A89CD257CC9F0BD1CFD4B /* DomainInfo.swift */; };
+
+		0FADB6B9ADB04078BB54855C /* SchedulerInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CE0D93F8D63AE3585AA66AF /* SchedulerInfo.swift */; };
+
+		7498902FC373B8762D5D1486 /* ExportInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD3EC14CCEFBB8DF1AB98C7 /* ExportInfo.swift */; };
+
+		8B4645FF73304333EFD5DE6B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 15B36FD60AA3D6CB3CCE14FF /* Assets.xcassets */; };
+
+		2FED03C4AEF58C8255918F14 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 84C3E35D56C9BD1FF51FFB34 /* PrivacyInfo.xcprivacy */; };
+
+		CCFFAB71D1A986CE989CC88A /* MedVaultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91B09E7D7D0D090AD3C50A9 /* MedVaultTests.swift */; };
+
+		1A65C2721FD27C09245A68F0 /* MedVaultUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC9A4048C9F513CC06D4E32 /* MedVaultUITests.swift */; };
+
+		09DCE046DEB26D9C6A2EACA2 /* SecurityRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3D48F1BBF855C6BD8749E5 /* SecurityRegressionTests.swift */; };
+
+		7ECC612EB273EC77C9D70102 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B88899D63AF121A5E3FF15C7 /* XCTest.framework */; };
+
+		5B424AEF7446437618548B16 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B88899D63AF121A5E3FF15C7 /* XCTest.framework */; };
+
+		554B121E65825CFDDD50B561 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B88899D63AF121A5E3FF15C7 /* XCTest.framework */; };
+
+		0985BAD6096DF438FF0801FC /* MedVault.app */ = {isa = PBXFileReference; name = MedVault.app; path = MedVault.app; sourceTree = BUILT_PRODUCTS_DIR; explicitFileType = wrapper.application; };
+
+		78B84F6FF1AF3E62E58B8928 /* MedVaultTests.xctest */ = {isa = PBXFileReference; name = MedVaultTests.xctest; path = MedVaultTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; explicitFileType = wrapper.application; };
+
+		42154FACC9C81323209C7FD0 /* MedVaultUITests.xctest */ = {isa = PBXFileReference; name = MedVaultUITests.xctest; path = MedVaultUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; explicitFileType = wrapper.application; };
+
+		DCAC45988749DB6E367DDAD3 /* SecurityRegressionTests.xctest */ = {isa = PBXFileReference; name = SecurityRegressionTests.xctest; path = SecurityRegressionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; explicitFileType = wrapper.application; };
+
+		F1388E037F8CB49AAC40291B /* App */ = {
+					isa = PBXGroup;
+					path = App;
+					children = (
+						4E572DD47098A81FD8119E57,
+						167D3D75F65F2D3B2AA3C19C,
+						D7E85BCE4D54DB83AD3C3FEF,
+						DBA6AD55B4A15BE2AEF32B86,
+					);
+					sourceTree = "<group>";
+				};
+
+		27E771C35BD6588B486D779D /* Vault */ = {
+					isa = PBXGroup;
+					path = Vault;
+					children = (
+						AF8137C72A3B489CBF34DD5A,
+					);
+					sourceTree = "<group>";
+				};
+
+		9EEA721C0444C7CC712547B2 /* Store */ = {
+					isa = PBXGroup;
+					path = Store;
+					children = (
+						3907B66E35CDBC5AEC3D3729,
+					);
+					sourceTree = "<group>";
+				};
+
+		54FA22A728510D06B847722F /* Domain */ = {
+					isa = PBXGroup;
+					path = Domain;
+					children = (
+						FC6A89CD257CC9F0BD1CFD4B,
+					);
+					sourceTree = "<group>";
+				};
+
+		399832162A76352A7CED98B5 /* Scheduler */ = {
+					isa = PBXGroup;
+					path = Scheduler;
+					children = (
+						8CE0D93F8D63AE3585AA66AF,
+					);
+					sourceTree = "<group>";
+				};
+
+		FC55D0FC8CBB5CB00AEF6ADB /* Export */ = {
+					isa = PBXGroup;
+					path = Export;
+					children = (
+						CBD3EC14CCEFBB8DF1AB98C7,
+					);
+					sourceTree = "<group>";
+				};
+
+		24530A0845CC59FA8B8CC439 /* MedVault */ = {
+					isa = PBXGroup;
+					path = MedVault;
+					children = (
+						F1388E037F8CB49AAC40291B,
+						27E771C35BD6588B486D779D,
+						9EEA721C0444C7CC712547B2,
+						54FA22A728510D06B847722F,
+						399832162A76352A7CED98B5,
+						FC55D0FC8CBB5CB00AEF6ADB,
+						15B36FD60AA3D6CB3CCE14FF,
+						84C3E35D56C9BD1FF51FFB34,
+						1EDBA645CF8650E3E0C6EC2C,
+					);
+					sourceTree = "<group>";
+				};
+
+		2C0EC9D6607962383B437FAE /* MedVaultTests */ = {
+					isa = PBXGroup;
+					path = MedVaultTests;
+					children = (
+						E91B09E7D7D0D090AD3C50A9,
+					);
+					sourceTree = "<group>";
+				};
+
+		5FB0AB80CF597EDCF17309B5 /* MedVaultUITests */ = {
+					isa = PBXGroup;
+					path = MedVaultUITests;
+					children = (
+						6BC9A4048C9F513CC06D4E32,
+					);
+					sourceTree = "<group>";
+				};
+
+		B7ABFE24DE8FDBFD76FF6ECF /* SecurityRegressionTests */ = {
+					isa = PBXGroup;
+					path = SecurityRegressionTests;
+					children = (
+						CB3D48F1BBF855C6BD8749E5,
+					);
+					sourceTree = "<group>";
+				};
+
+		31A8D929AF8D20443C50AF49 /* Products */ = {
+					isa = PBXGroup;
+					children = (
+						0985BAD6096DF438FF0801FC /* MedVault.app */,
+						78B84F6FF1AF3E62E58B8928 /* MedVaultTests.xctest */,
+						42154FACC9C81323209C7FD0 /* MedVaultUITests.xctest */,
+						DCAC45988749DB6E367DDAD3 /* SecurityRegressionTests.xctest */,
+					);
+					sourceTree = "<group>";
+				};
+
+		9653C7A0D7CFBFDDA33BFCA1 /* main */ = {
+					isa = PBXGroup;
+					children = (
+						6CFA8858CE6757FCD2F6686C /* SecurityRegression.xctestplan */,
+						FA4F545A656698EF16CB3172 /* MedVault.xctestplan */,
+						24530A0845CC59FA8B8CC439,
+						2C0EC9D6607962383B437FAE,
+						5FB0AB80CF597EDCF17309B5,
+						B7ABFE24DE8FDBFD76FF6ECF,
+						31A8D929AF8D20443C50AF49,
+					);
+					sourceTree = "<group>";
+				};
+
+		372B82788493FD4A563B9204 /* Sources */ = {
+					isa = PBXSourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						7BB1047F535609A9F5A41FFC,
+						EF76621C13177DA838E3AD4B,
+						CA9C0A282B2BBA54A78950F3,
+						93816323E1CEA91695BA73F3,
+						10E7905E84461753B753906B,
+						69FD0880455BADC6FAE810F4,
+						AB40AC59934C4EAC764D2F4C,
+						0FADB6B9ADB04078BB54855C,
+						7498902FC373B8762D5D1486,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		80CB1BEDE4C894B8BB92E649 /* Frameworks */ = {
+					isa = PBXFrameworksBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		F1EB30C4374E1CCB13380DAD /* Resources */ = {
+					isa = PBXResourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						8B4645FF73304333EFD5DE6B,
+						2FED03C4AEF58C8255918F14,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		6FE49B03AA41763DA1CCD83B /* Sources */ = {
+					isa = PBXSourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						CCFFAB71D1A986CE989CC88A,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		1E7AD275C540F8527AD29B8C /* Frameworks */ = {
+					isa = PBXFrameworksBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						7ECC612EB273EC77C9D70102,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		BC1D97C9F5E0EE9CAE23E548 /* Resources */ = {
+					isa = PBXResourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		A304CF197C0D52532E5FA261 /* Sources */ = {
+					isa = PBXSourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						1A65C2721FD27C09245A68F0,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		659A9592211B3DD0D52026D6 /* Frameworks */ = {
+					isa = PBXFrameworksBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						5B424AEF7446437618548B16,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		665E807ED513A53F90F2B54E /* Resources */ = {
+					isa = PBXResourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		B4582484E3021FF4F7CC853B /* Sources */ = {
+					isa = PBXSourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						09DCE046DEB26D9C6A2EACA2,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		AAE52A77329234DA13EDD785 /* Frameworks */ = {
+					isa = PBXFrameworksBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						554B121E65825CFDDD50B561,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		ABB4F74040280D461A4CC4E3 /* Resources */ = {
+					isa = PBXResourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+
+		97F472FE4C21C9145BC6DB28 /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						DEBUG_INFORMATION_FORMAT = dwarf;
+						ENABLE_TESTABILITY = YES;
+						GCC_OPTIMIZATION_LEVEL = 0;
+						ONLY_ACTIVE_ARCH = YES;
+						SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+						SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+					};
+					name = Debug;
+				};
+
+		93534F217823AE6506368588 /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+						ENABLE_TESTABILITY = NO;
+						SWIFT_OPTIMIZATION_LEVEL = "-O";
+						VALIDATE_PRODUCT = YES;
+					};
+					name = Release;
+				};
+
+		027AC5372EBD688F4E178538 /* Build configuration list for PBXProject "MedVault" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						97F472FE4C21C9145BC6DB28 /* Debug */,
+						93534F217823AE6506368588 /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+
+		9AF242FB685A3DE64C56F115 /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						ENABLE_PREVIEWS = YES;
+						GENERATE_INFOPLIST_FILE = NO;
+						INFOPLIST_FILE = MedVault/Info.plist;
+						INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault;
+						PRODUCT_NAME = MedVault;
+					};
+					name = Debug;
+				};
+
+		0F652A2948BE6D56948A0BDB /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						ENABLE_PREVIEWS = YES;
+						GENERATE_INFOPLIST_FILE = NO;
+						INFOPLIST_FILE = MedVault/Info.plist;
+						INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault;
+						PRODUCT_NAME = MedVault;
+					};
+					name = Release;
+				};
+
+		B96F98DEC57A28C8EF0E7D02 /* Build configuration list for PBXNativeTarget "MedVault" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						9AF242FB685A3DE64C56F115 /* Debug */,
+						0F652A2948BE6D56948A0BDB /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+
+		A02C1988EB3D9CA321EC74D8 /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						BUNDLE_LOADER = "$(TEST_HOST)";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault.tests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOCALIZED_STRINGS = YES;
+						TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MedVault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MedVault";
+					};
+					name = Debug;
+				};
+
+		13CE9FE9B4EF4F8338934AB7 /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						BUNDLE_LOADER = "$(TEST_HOST)";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault.tests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOCALIZED_STRINGS = YES;
+						TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MedVault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MedVault";
+					};
+					name = Release;
+				};
+
+		2059541522F4A6BC691B8234 /* Build configuration list for PBXNativeTarget "MedVaultTests" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						A02C1988EB3D9CA321EC74D8 /* Debug */,
+						13CE9FE9B4EF4F8338934AB7 /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+
+		F14BF2244E8A3D525496FE2B /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault.uitests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOCALIZED_STRINGS = YES;
+					};
+					name = Debug;
+				};
+
+		82E0426772B796CC6AF1DC31 /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault.uitests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOCALIZED_STRINGS = YES;
+					};
+					name = Release;
+				};
+
+		5FABF8FDDC27218133AF285D /* Build configuration list for PBXNativeTarget "MedVaultUITests" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						F14BF2244E8A3D525496FE2B /* Debug */,
+						82E0426772B796CC6AF1DC31 /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+
+		4E0A1DA125F8F76EBDE413EB /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						BUNDLE_LOADER = "$(TEST_HOST)";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault.securityregressiontests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOCALIZED_STRINGS = YES;
+						TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MedVault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MedVault";
+					};
+					name = Debug;
+				};
+
+		FBFB4C5D5C3F25A5E3E2453E /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+						SDKROOT = iphoneos;
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+						BUNDLE_LOADER = "$(TEST_HOST)";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.willcraig.medvault.securityregressiontests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOCALIZED_STRINGS = YES;
+						TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MedVault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MedVault";
+					};
+					name = Release;
+				};
+
+		71DFECD2CA023D08C0F93B83 /* Build configuration list for PBXNativeTarget "SecurityRegressionTests" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						4E0A1DA125F8F76EBDE413EB /* Debug */,
+						FBFB4C5D5C3F25A5E3E2453E /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+
+		855C5CAD310B7D4A22D581C5 /* PBXContainerItemProxy */ = {
+					isa = PBXContainerItemProxy;
+					containerPortal = 959F975B484E9A97C7071A0C /* Project object */;
+					proxyType = 1;
+					remoteGlobalIDString = C7C4A1F2872B044E3B4D63F0;
+					remoteInfo = "MedVault";
+				};
+
+		FE93ACD917A7D1441DD9FADF /* PBXTargetDependency */ = {
+					isa = PBXTargetDependency;
+					target = C7C4A1F2872B044E3B4D63F0 /* MedVault */;
+					targetProxy = 855C5CAD310B7D4A22D581C5;
+				};
+
+		B3E96FC189A0B34AB9CB4273 /* PBXContainerItemProxy */ = {
+					isa = PBXContainerItemProxy;
+					containerPortal = 959F975B484E9A97C7071A0C /* Project object */;
+					proxyType = 1;
+					remoteGlobalIDString = C7C4A1F2872B044E3B4D63F0;
+					remoteInfo = "MedVault";
+				};
+
+		CC64AADBE51895050E524618 /* PBXTargetDependency */ = {
+					isa = PBXTargetDependency;
+					target = C7C4A1F2872B044E3B4D63F0 /* MedVault */;
+					targetProxy = B3E96FC189A0B34AB9CB4273;
+				};
+
+		A5785AE215270ED63A571B88 /* PBXContainerItemProxy */ = {
+					isa = PBXContainerItemProxy;
+					containerPortal = 959F975B484E9A97C7071A0C /* Project object */;
+					proxyType = 1;
+					remoteGlobalIDString = C7C4A1F2872B044E3B4D63F0;
+					remoteInfo = "MedVault";
+				};
+
+		97344E2DDCF4523C24BE7F95 /* PBXTargetDependency */ = {
+					isa = PBXTargetDependency;
+					target = C7C4A1F2872B044E3B4D63F0 /* MedVault */;
+					targetProxy = A5785AE215270ED63A571B88;
+				};
+
+		C7C4A1F2872B044E3B4D63F0 /* MedVault */ = {
+					isa = PBXNativeTarget;
+					buildConfigurationList = B96F98DEC57A28C8EF0E7D02 /* Build configuration list for PBXNativeTarget "MedVault" */;
+					buildPhases = (
+						372B82788493FD4A563B9204 /* Sources */,
+						80CB1BEDE4C894B8BB92E649 /* Frameworks */,
+						F1EB30C4374E1CCB13380DAD /* Resources */,
+					);
+					name = MedVault;
+					productName = MedVault;
+					productReference = 0985BAD6096DF438FF0801FC;
+					productType = "com.apple.product-type.application";
+				};
+
+		D03F4E2510EA83AB08B4061D /* MedVaultTests */ = {
+					isa = PBXNativeTarget;
+					buildConfigurationList = 2059541522F4A6BC691B8234 /* Build configuration list for PBXNativeTarget "MedVaultTests" */;
+					buildPhases = (
+						6FE49B03AA41763DA1CCD83B /* Sources */,
+						1E7AD275C540F8527AD29B8C /* Frameworks */,
+						BC1D97C9F5E0EE9CAE23E548 /* Resources */,
+					);
+					dependencies = (
+						FE93ACD917A7D1441DD9FADF,
+					);
+					name = MedVaultTests;
+					productName = MedVaultTests;
+					productReference = 78B84F6FF1AF3E62E58B8928;
+					productType = "com.apple.product-type.bundle.unit-test";
+				};
+
+		3974FBE44C5E00F960CE1929 /* MedVaultUITests */ = {
+					isa = PBXNativeTarget;
+					buildConfigurationList = 5FABF8FDDC27218133AF285D /* Build configuration list for PBXNativeTarget "MedVaultUITests" */;
+					buildPhases = (
+						A304CF197C0D52532E5FA261 /* Sources */,
+						659A9592211B3DD0D52026D6 /* Frameworks */,
+						665E807ED513A53F90F2B54E /* Resources */,
+					);
+					dependencies = (
+						CC64AADBE51895050E524618,
+					);
+					name = MedVaultUITests;
+					productName = MedVaultUITests;
+					productReference = 42154FACC9C81323209C7FD0;
+					productType = "com.apple.product-type.bundle.ui-testing";
+				};
+
+		E7BDF9132B02B7E19D254E44 /* SecurityRegressionTests */ = {
+					isa = PBXNativeTarget;
+					buildConfigurationList = 71DFECD2CA023D08C0F93B83 /* Build configuration list for PBXNativeTarget "SecurityRegressionTests" */;
+					buildPhases = (
+						B4582484E3021FF4F7CC853B /* Sources */,
+						AAE52A77329234DA13EDD785 /* Frameworks */,
+						ABB4F74040280D461A4CC4E3 /* Resources */,
+					);
+					dependencies = (
+						97344E2DDCF4523C24BE7F95,
+					);
+					name = SecurityRegressionTests;
+					productName = SecurityRegressionTests;
+					productReference = DCAC45988749DB6E367DDAD3;
+					productType = "com.apple.product-type.bundle.unit-test";
+				};
+
+		959F975B484E9A97C7071A0C /* Project object */ = {
+					isa = PBXProject;
+					attributes = {
+						BuildIndependentTargetsInParallel = 1;
+						LastSwiftUpdateCheck = 2600;
+						LastUpgradeCheck = 2600;
+						TargetAttributes = {
+							C7C4A1F2872B044E3B4D63F0 = {
+								CreatedOnToolchainVersion = 26.0;
+							};
+							D03F4E2510EA83AB08B4061D = {
+								CreatedOnToolchainVersion = 26.0;
+								TestTargetID = C7C4A1F2872B044E3B4D63F0;
+							};
+							3974FBE44C5E00F960CE1929 = {
+								CreatedOnToolchainVersion = 26.0;
+								TestTargetID = C7C4A1F2872B044E3B4D63F0;
+							};
+							E7BDF9132B02B7E19D254E44 = {
+								CreatedOnToolchainVersion = 26.0;
+								TestTargetID = C7C4A1F2872B044E3B4D63F0;
+							};
+						};
+					};
+					buildConfigurationList = 027AC5372EBD688F4E178538 /* Build configuration list for PBXProject "MedVault" */;
+					compatibilityVersion = "Xcode 14.0";
+					developmentRegion = en;
+					mainGroup = 9653C7A0D7CFBFDDA33BFCA1;
+					packageReferences = (
+					);
+					productRefGroup = 31A8D929AF8D20443C50AF49 /* Products */;
+					projectDirPath = "";
+					projectRoot = "";
+					targets = (
+						C7C4A1F2872B044E3B4D63F0 /* MedVault */,
+						D03F4E2510EA83AB08B4061D /* MedVaultTests */,
+						3974FBE44C5E00F960CE1929 /* MedVaultUITests */,
+						E7BDF9132B02B7E19D254E44 /* SecurityRegressionTests */,
+					);
+				};
+
+	};
+	rootObject = 959F975B484E9A97C7071A0C /* Project object */;
+}
