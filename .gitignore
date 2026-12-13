@@ -1,0 +1,51 @@
+# Xcode
+
+## Build generated
+build/
+DerivedData/
+
+## Various settings
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+
+## Archive
+*.xcarchive
+
+## Recordings and snapshots
+*.xcresult
+*.xcactivitylog
+
+## Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+# Package.resolved is intentionally not ignored here if added at the
+# repository root for an app target; uncomment the next line for a
+# library-style package instead.
+# Package.resolved
+
+## Carthage
+Carthage/Build/
+Carthage/Checkouts/
+
+## fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+## Code Injection
+iOSInjectionProject/
+
+## macOS
+.DS_Store
+
+## User-specific Xcode state
+*.xcuserstate
