@@ -2,7 +2,7 @@
 
 MedVault is a free, open-source medication tracking app for iPhone and iPad, built natively in Swift/SwiftUI for iOS 26+. It helps you keep a private, on-device record of your medications and doses — with no accounts, no servers, and no tracking, ever.
 
-> **Status: early development — spec in progress.** The app has not been released yet, and there is no Xcode project in this repository yet. The specification is being written first; scaffolding will follow in a separate step.
+> **Status: early development — Wave 1 scaffold.** The app has not been released yet. The Xcode project (`MedVault.xcodeproj`, iOS 26+, iPhone and iPad, SwiftUI) now exists as a scaffold: lock-gate and Today placeholder screens, the SPEC module folders (`App`, `Vault`, `Store`, `Domain`, `Scheduler`, `Export`), and unit/UI/security-regression test targets. No medication data is stored yet — domain, vault, and store logic land in later waves. Open `MedVault.xcodeproj` in Xcode 26 or later to build.
 
 ## Security principles
 

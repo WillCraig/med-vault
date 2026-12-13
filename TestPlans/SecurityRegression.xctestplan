@@ -1,0 +1,22 @@
+{
+  "configurations": [
+    {
+      "id": "9E37A2B54C4D4E0F9A100001",
+      "name": "Configuration 1",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "testTimeLimit": 60
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:MedVault.xcodeproj",
+        "identifier": "E7BDF9132B02B7E19D254E44",
+        "name": "SecurityRegressionTests"
+      }
+    }
+  ],
+  "version": 1
+}
