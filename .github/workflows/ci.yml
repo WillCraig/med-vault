@@ -2,8 +2,16 @@ name: CI
 
 on:
   pull_request:
+    # Documentation-only changes (README/SPEC/ISSUES/SECURITY) cannot break
+    # the build; don't spend a ~10-minute macOS run on them. This only
+    # skips the workflow when *every* changed file is ignored, so any
+    # code change in the same PR still triggers a full run.
+    paths-ignore:
+      - '**.md'
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -19,10 +27,13 @@ jobs:
     # selected below when present so the iOS 26 target builds against the
     # iOS 26 SDK.
     runs-on: macos-latest
-    timeout-minutes: 45
+    # Historical runs took 12m02s and 12m48s (see PR that introduced this
+    # layout); 20 minutes leaves generous headroom while bounding the
+    # cost of a hung run far below the previous 45.
+    timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Select Xcode 26 toolchain when available
         shell: bash
@@ -43,48 +54,75 @@ jobs:
         shell: bash
         run: bash ci/no-network-lint.sh
 
-      - name: Build for iOS Simulator
+      # One build + one simulator session for both test suites.
+      #
+      # The previous layout ran three xcodebuild invocations: a generic
+      # `build` (both architectures, for a destination the tests never
+      # use), then two separate `test` invocations. In the only two runs
+      # on record (49086718119, 49087923651) the wall time was ~94%
+      # silent simulator-session gaps: 390-441s before the first test
+      # suite started and another 183-211s before the second invocation's
+      # suite, while the 9 tests themselves execute in ~0.02s. Each extra
+      # invocation pays a fresh simulator provisioning/session startup;
+      # a single combined invocation pays it once. The generic build is
+      # dropped because `xcodebuild test` already build-for-tests the app
+      # and both suites for the actual destination, and compiling the
+      # x86_64 slice for a generic destination on an arm64 runner is pure
+      # waste.
+      - name: Build and run unit + security tests (single simulator session)
         shell: bash
         run: |
           set -euo pipefail
-          xcodebuild build \
-            -project MedVault.xcodeproj \
-            -scheme MedVault \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            CODE_SIGNING_ALLOWED=NO
 
-      - name: Run unit tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          SIM_NAME="$(xcrun simctl list devices available | grep -oE 'iPhone [0-9][^ (]*' | head -n 1 | sed 's/[[:space:]]*$//')"
-          if [ -z "${SIM_NAME}" ]; then
+          # Resolve the simulator once: name and UDID from a single
+          # `simctl list` call (that call alone took ~5s on the runner).
+          SIM_LIST="$(xcrun simctl list devices available)"
+          SIM_LINE="$(printf '%s\n' "${SIM_LIST}" | grep -E '^[[:space:]]+iPhone [0-9]+.*\([0-9A-Fa-f-]{36}\)' | head -n 1 || true)"
+          SIM_NAME="$(printf '%s' "${SIM_LINE}" | sed -E 's/^[[:space:]]+//; s/ \([0-9A-Fa-f-]{36}\).*//' || true)"
+          SIM_UDID="$(printf '%s' "${SIM_LINE}" | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/' || true)"
+          if [ -z "${SIM_NAME}" ] || [ -z "${SIM_UDID}" ]; then
             echo "::error::No available iPhone simulator found on this runner."
-            xcrun simctl list devices available || true
+            printf '%s\n' "${SIM_LIST}"
             exit 1
           fi
-          echo "Using simulator: ${SIM_NAME}"
+          echo "Using simulator: ${SIM_NAME} (${SIM_UDID})"
+
+          # Boot the simulator in the background so its cold first boot
+          # overlaps the build phase of `xcodebuild test` instead of
+          # starting only after the build finishes.
+          (
+            xcrun simctl boot "${SIM_UDID}" >/dev/null 2>&1 || true
+            xcrun simctl bootstatus "${SIM_UDID}" -b >/dev/null 2>&1 || true
+          ) &
+          BOOT_PID=$!
+
+          # Parallel testing is disabled explicitly: the suites execute in
+          # ~0.02s, so extra test-runner clones/workers cannot pay for
+          # their provisioning cost. Revisit when the suites grow.
           xcodebuild test \
             -project MedVault.xcodeproj \
             -scheme MedVault \
             -configuration Debug \
-            -destination "platform=iOS Simulator,name=${SIM_NAME}" \
+            -destination "platform=iOS Simulator,id=${SIM_UDID}" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -only-testing:MedVaultTests
-          # SecurityRegression suite is non-skippable (SPEC): run it on its
-          # own and fail the build if zero security tests execute.
-          xcodebuild test \
-            -project MedVault.xcodeproj \
-            -scheme MedVault \
-            -configuration Debug \
-            -destination "platform=iOS Simulator,name=${SIM_NAME}" \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -parallel-testing-enabled NO \
+            -only-testing:MedVaultTests \
             -only-testing:SecurityRegressionTests \
-            2>&1 | tee "$RUNNER_TEMP/security-tests.log"
-          if ! grep -Eq 'Executed [1-9][0-9]* tests' "$RUNNER_TEMP/security-tests.log"; then
-            echo "::error::SecurityRegression suite executed 0 tests. Refusing to pass (empty-plan guard)."
-            exit 1
-          fi
-          echo "SecurityRegression guard: at least one security test executed."
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$RUNNER_TEMP/ci-tests.log"
+
+          wait "${BOOT_PID}" || true
+
+          # Empty-plan guards (SPEC §11, non-skippable SecurityRegression):
+          # each suite must have executed at least one test. The count is
+          # bound to its own suite's "Test Suite '<name>' passed" line,
+          # because both suites now share one log — a bare `Executed`
+          # grep could pass on the other suite's count alone.
+          for suite in MedVaultTests SecurityRegressionTests; do
+            count="$(grep -A1 -E "Test Suite '${suite}' (passed|failed)" "$RUNNER_TEMP/ci-tests.log" | grep -oE 'Executed [0-9]+ tests' | head -n 1 | grep -oE '[0-9]+' || true)"
+            if [ -z "${count}" ] || [ "${count}" -lt 1 ]; then
+              echo "::error::${suite} executed 0 tests (or did not run). Refusing to pass (empty-plan guard)."
+              exit 1
+            fi
+            echo "${suite} guard: executed ${count} tests."
+          done
