@@ -52,6 +52,25 @@
 
 		10E7905E84461753B753906B /* VaultInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */; };
 
+		847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */ = {isa = PBXFileReference; path = DeviceAuthenticating.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		777CEC3ED5380D0DC516FCAA /* DeviceAuthenticating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */; };
+
+		697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */ = {isa = PBXFileReference; path = VaultSessionUnlocking.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		1E4E17E97652EB50905E889B /* VaultSessionUnlocking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */; };
+
+		0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */ = {isa = PBXFileReference; path = VaultLockController.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		C866AC4B5B1FD73368890D7D /* VaultLockController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */; };
+
+		D3700D90BF65B65F99FBD900 /* PrivacyCoverView.swift */ = {isa = PBXFileReference; path = PrivacyCoverView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		8CCB9DEEE288591792E0D0D5 /* PrivacyCoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3700D90BF65B65F99FBD900 /* PrivacyCoverView.swift */; };
+
+		44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */ = {isa = PBXFileReference; path = VaultLockControllerTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		DD0220CAC954479D433762B3 /* VaultLockControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */; };
+
+		ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */ = {isa = PBXFileReference; path = LockLifecycleSecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		D1E02440C9F475D193EA484B /* LockLifecycleSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */; };
+
+
 		69FD0880455BADC6FAE810F4 /* StoreInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3907B66E35CDBC5AEC3D3729 /* StoreInfo.swift */; };
 
 		AB40AC59934C4EAC764D2F4C /* DomainInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6A89CD257CC9F0BD1CFD4B /* DomainInfo.swift */; };
@@ -92,6 +111,7 @@
 						167D3D75F65F2D3B2AA3C19C,
 						D7E85BCE4D54DB83AD3C3FEF,
 						DBA6AD55B4A15BE2AEF32B86,
+						D3700D90BF65B65F99FBD900 /* PrivacyCoverView.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -101,6 +121,9 @@
 					path = Vault;
 					children = (
 						AF8137C72A3B489CBF34DD5A,
+						0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */,
+						697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */,
+						847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -163,6 +186,7 @@
 					path = MedVaultTests;
 					children = (
 						E91B09E7D7D0D090AD3C50A9,
+						44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -181,6 +205,7 @@
 					path = SecurityRegressionTests;
 					children = (
 						CB3D48F1BBF855C6BD8749E5,
+						ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -219,6 +244,10 @@
 						CA9C0A282B2BBA54A78950F3,
 						93816323E1CEA91695BA73F3,
 						10E7905E84461753B753906B,
+						8CCB9DEEE288591792E0D0D5 /* PrivacyCoverView.swift in Sources */,
+						C866AC4B5B1FD73368890D7D /* VaultLockController.swift in Sources */,
+						1E4E17E97652EB50905E889B /* VaultSessionUnlocking.swift in Sources */,
+						777CEC3ED5380D0DC516FCAA /* DeviceAuthenticating.swift in Sources */,
 						69FD0880455BADC6FAE810F4,
 						AB40AC59934C4EAC764D2F4C,
 						0FADB6B9ADB04078BB54855C,
@@ -250,6 +279,7 @@
 					buildActionMask = 2147483647;
 					files = (
 						CCFFAB71D1A986CE989CC88A,
+						DD0220CAC954479D433762B3 /* VaultLockControllerTests.swift in Sources */,
 					);
 					runOnlyForDeploymentPostprocessing = 0;
 				};
@@ -302,6 +332,7 @@
 					buildActionMask = 2147483647;
 					files = (
 						09DCE046DEB26D9C6A2EACA2,
+						D1E02440C9F475D193EA484B /* LockLifecycleSecurityTests.swift in Sources */,
 					);
 					runOnlyForDeploymentPostprocessing = 0;
 				};
