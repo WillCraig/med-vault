@@ -31,11 +31,11 @@ struct RootView: View {
     init(lockController: VaultLockController? = nil) {
         // SwiftUI creates views on the main actor; the default controller
         // is the production wiring (real `LocalAuthentication` + the
-        // fail-closed unprovisioned vault session until issues #1–#3 land).
+        // Enclave-backed `VaultSession` from issue #2).
         let controller = lockController ?? MainActor.assumeIsolated {
             VaultLockController(
                 authenticator: LocalAuthenticationDeviceAuthenticator(),
-                unlocker: UnprovisionedVaultUnlocker()
+                unlocker: VaultSession.makeProduction()
             )
         }
         _lockController = StateObject(wrappedValue: controller)

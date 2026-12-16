@@ -27,11 +27,11 @@ final class FakeDeviceAuthenticator: DeviceAuthenticating {
         passcodeAvailabilityResult
     }
 
-    func authenticate(reason: String) async throws {
+    func authenticate(reason: String) async throws -> LAContext {
         authenticateCallCount += 1
         switch behavior {
         case .success:
-            return
+            return LAContext()
         case .failure(let error):
             throw error
         case .suspended:
@@ -39,6 +39,7 @@ final class FakeDeviceAuthenticator: DeviceAuthenticating {
                 suspendedContinuation = continuation
             }
         }
+        return LAContext()
     }
 
     func releaseSuspendedAuthentication() {
