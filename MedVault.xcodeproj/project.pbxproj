@@ -15,6 +15,10 @@
 		DBA6AD55B4A15BE2AEF32B86 /* TodayView.swift */ = {isa = PBXFileReference; path = TodayView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */ = {isa = PBXFileReference; path = VaultInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		F8880AA0B2EE4648B8B9A413 /* SecureEnclaveDEKWrapper.swift */ = {isa = PBXFileReference; path = SecureEnclaveDEKWrapper.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		998A4859BF13407F8C6711E9 /* DEKWrapping.swift */ = {isa = PBXFileReference; path = DEKWrapping.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		70C1BFAFACB5492D8E77F9E9 /* VaultKeyPolicy.swift */ = {isa = PBXFileReference; path = VaultKeyPolicy.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		79EBCAE59E524580A9798AE0 /* VaultError.swift */ = {isa = PBXFileReference; path = VaultError.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		3907B66E35CDBC5AEC3D3729 /* StoreInfo.swift */ = {isa = PBXFileReference; path = StoreInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
@@ -51,6 +55,10 @@
 		93816323E1CEA91695BA73F3 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA6AD55B4A15BE2AEF32B86 /* TodayView.swift */; };
 
 		10E7905E84461753B753906B /* VaultInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */; };
+		71A79BE0301A46038CFA2AFB /* SecureEnclaveDEKWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8880AA0B2EE4648B8B9A413 /* SecureEnclaveDEKWrapper.swift */; };
+		B39573BE321C4F73B01145F5 /* DEKWrapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 998A4859BF13407F8C6711E9 /* DEKWrapping.swift */; };
+		82B9FDCE80574F248CCCA65A /* VaultKeyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C1BFAFACB5492D8E77F9E9 /* VaultKeyPolicy.swift */; };
+		C11EE2FCFA3940D78E1D2AF5 /* VaultError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EBCAE59E524580A9798AE0 /* VaultError.swift */; };
 
 		2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */ = {isa = PBXFileReference; path = NotificationPlanner.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 		7800CA7127E9B002DA2DB3AB /* NotificationPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */; };
@@ -159,6 +167,10 @@
 					path = Vault;
 					children = (
 						AF8137C72A3B489CBF34DD5A,
+						F8880AA0B2EE4648B8B9A413,
+						998A4859BF13407F8C6711E9,
+						70C1BFAFACB5492D8E77F9E9,
+						79EBCAE59E524580A9798AE0,
 						0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */,
 						697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */,
 						847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */,
@@ -294,6 +306,10 @@
 						CA9C0A282B2BBA54A78950F3,
 						93816323E1CEA91695BA73F3,
 						10E7905E84461753B753906B,
+						71A79BE0301A46038CFA2AFB,
+						B39573BE321C4F73B01145F5,
+						82B9FDCE80574F248CCCA65A,
+						C11EE2FCFA3940D78E1D2AF5,
 						8CCB9DEEE288591792E0D0D5 /* PrivacyCoverView.swift in Sources */,
 						C866AC4B5B1FD73368890D7D /* VaultLockController.swift in Sources */,
 						1E4E17E97652EB50905E889B /* VaultSessionUnlocking.swift in Sources */,
