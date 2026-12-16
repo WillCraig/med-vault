@@ -3,14 +3,18 @@
 
 import SwiftUI
 
-/// Lock-gate placeholder (Wave 1 scaffold).
+/// Lock gate: the first (and, while locked, only) interactive screen.
 ///
-/// This is the first screen shown on launch. Biometric / passcode
-/// gating lands with the Vault module in a later wave; for now the
-/// button is an explicit placeholder that only flips local view
-/// state and performs no authentication.
+/// Unlock runs through `VaultLockController`: passcode gate, then
+/// `deviceOwnerAuthentication` (Face ID / Touch ID or device passcode,
+/// SPEC §2), then the vault session. Failures stay on this screen with a
+/// recoverable message and a retry button; there is no bypass.
+///
+/// The passcode-not-set failure shows the SPEC §2 consequence plainly:
+/// the vault is protected by the device passcode, so removing the
+/// passcode permanently deletes the vault key and its data.
 struct LockGateView: View {
-    var onUnlock: () -> Void = {}
+    @ObservedObject var controller: VaultLockController
 
     var body: some View {
         VStack(spacing: 16) {
@@ -27,10 +31,87 @@ struct LockGateView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
 
-            Button("Unlock (placeholder)", action: onUnlock)
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("lockGate.unlockButton")
+            failureMessage
+
+            if controller.state == .authenticating {
+                ProgressView()
+                    .accessibilityIdentifier("lockGate.progress")
+            }
+
+            Button(unlockButtonTitle) {
+                Task { await controller.unlock() }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(controller.state == .authenticating)
+            .accessibilityIdentifier("lockGate.unlockButton")
         }
         .padding()
+        .onAppear {
+            // Prompt promptly on (re-)lock; the system Face ID/passcode
+            // prompt is the unlock gate (SPEC §2). A later failure stays
+            // on this screen for an explicit retry.
+            if controller.state == .locked {
+                Task { await controller.unlock() }
+            }
+        }
+    }
+
+    private var unlockButtonTitle: String {
+        switch controller.state {
+        case .authenticating:
+            return "Unlocking…"
+        case .failed:
+            return "Try Again"
+        case .locked, .unlocked:
+            return "Unlock"
+        }
+    }
+
+    @ViewBuilder
+    private var failureMessage: some View {
+        if let failure = controller.lockFailure {
+            VStack(spacing: 8) {
+                Text(failureMessageText(failure))
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("lockGate.errorMessage")
+
+                if failure == .passcodeNotSet || failure == .passcodeStatusUnknown {
+                    Text(passcodeDisclosureText)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("lockGate.passcodeDisclosure")
+                }
+            }
+        }
+    }
+
+    private func failureMessageText(_ failure: VaultLockFailure) -> String {
+        switch failure {
+        case .passcodeNotSet:
+            return "Set a device passcode to use MedVault."
+        case .passcodeStatusUnknown:
+            return "MedVault could not verify your device passcode. Your data stays locked."
+        case .authenticationFailed:
+            return "Unlocking didn’t work. Try again."
+        case .biometryLockout:
+            return "Face or finger unlock is locked. Use your device passcode to unlock."
+        case .authenticationUnavailable:
+            return "Unlocking isn’t available right now. Your data stays locked."
+        case .vaultUnavailable:
+            return "MedVault couldn’t open your vault. Your data stays locked — nothing was changed."
+        }
+    }
+
+    /// SPEC §2 disclosure: Removing the passcode deletes
+    /// `WhenPasscodeSetThisDeviceOnly` items (the vault key). Shown before
+    /// any medication is entered, whenever the passcode gate refuses.
+    private var passcodeDisclosureText: String {
+        "Your vault is protected by your device passcode. If you remove your "
+            + "device passcode, the vault key is permanently deleted and your "
+            + "MedVault data is lost. An encrypted export is the only way to "
+            + "move your data to another device."
     }
 }
