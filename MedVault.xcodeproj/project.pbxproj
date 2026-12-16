@@ -52,6 +52,22 @@
 
 		10E7905E84461753B753906B /* VaultInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */; };
 
+		2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */ = {isa = PBXFileReference; path = NotificationPlanner.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		7800CA7127E9B002DA2DB3AB /* NotificationPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */; };
+
+		211D42B0C708EAC468C8C099 /* NotificationReconciler.swift */ = {isa = PBXFileReference; path = NotificationReconciler.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		5D4BB10D6F250042F44C6AF9 /* NotificationReconciler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211D42B0C708EAC468C8C099 /* NotificationReconciler.swift */; };
+
+		D3E2C5624300646809BD788F /* NotificationPlannerTests.swift */ = {isa = PBXFileReference; path = NotificationPlannerTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		BB6145ED70C865804223AE82 /* NotificationPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3E2C5624300646809BD788F /* NotificationPlannerTests.swift */; };
+
+		866EB6E3C842DC2EA63058BE /* NotificationReconcilerTests.swift */ = {isa = PBXFileReference; path = NotificationReconcilerTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		C777D70232687E40C2056340 /* NotificationReconcilerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866EB6E3C842DC2EA63058BE /* NotificationReconcilerTests.swift */; };
+
+		EF2832C0C9214F36B94F30E4 /* NotificationSchedulerBudgetSecurityTests.swift */ = {isa = PBXFileReference; path = NotificationSchedulerBudgetSecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		A3CE9D0EF11635A5D40E2CB1 /* NotificationSchedulerBudgetSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF2832C0C9214F36B94F30E4 /* NotificationSchedulerBudgetSecurityTests.swift */; };
+
+
 		5E3D561639CD2DF58FCC36DB /* NotificationRequestID.swift */ = {isa = PBXFileReference; path = NotificationRequestID.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 		90C9001198887F1756DB160C /* NotificationRequestID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E3D561639CD2DF58FCC36DB /* NotificationRequestID.swift */; };
 
@@ -173,6 +189,8 @@
 					path = Scheduler;
 					children = (
 						8CE0D93F8D63AE3585AA66AF,
+						211D42B0C708EAC468C8C099 /* NotificationReconciler.swift */,
+						2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */,
 						83EBA3B1F06D7F4904A8E3E2 /* NotificationResponseHandler.swift */,
 						EB64C5CB062EBD6824A882F3 /* SnoozePolicy.swift */,
 						6EEC6A44AB7BCE5C11801A82 /* NotificationContentFactory.swift */,
@@ -212,6 +230,8 @@
 					path = MedVaultTests;
 					children = (
 						E91B09E7D7D0D090AD3C50A9,
+						866EB6E3C842DC2EA63058BE /* NotificationReconcilerTests.swift */,
+						D3E2C5624300646809BD788F /* NotificationPlannerTests.swift */,
 						B89521F134F93DBA3FD91BC7 /* SnoozePolicyTests.swift */,
 						FF02191F5FCA88E6D4CCDFDE /* NotificationContentFactoryTests.swift */,
 						44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */,
@@ -233,6 +253,7 @@
 					path = SecurityRegressionTests;
 					children = (
 						CB3D48F1BBF855C6BD8749E5,
+						EF2832C0C9214F36B94F30E4 /* NotificationSchedulerBudgetSecurityTests.swift */,
 						2FF77FA5C51D6CF0EDE63952 /* NotificationPrivacySecurityTests.swift */,
 						ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */,
 					);
@@ -280,6 +301,8 @@
 						69FD0880455BADC6FAE810F4,
 						AB40AC59934C4EAC764D2F4C,
 						0FADB6B9ADB04078BB54855C,
+						5D4BB10D6F250042F44C6AF9 /* NotificationReconciler.swift in Sources */,
+						7800CA7127E9B002DA2DB3AB /* NotificationPlanner.swift in Sources */,
 						7F43F84ECAAC45CDB1A1981C /* NotificationResponseHandler.swift in Sources */,
 						D21871EB5C7EFC3912C7E74E /* SnoozePolicy.swift in Sources */,
 						D343A2524D59FA2F91B8DC52 /* NotificationContentFactory.swift in Sources */,
@@ -312,6 +335,8 @@
 					buildActionMask = 2147483647;
 					files = (
 						CCFFAB71D1A986CE989CC88A,
+						C777D70232687E40C2056340 /* NotificationReconcilerTests.swift in Sources */,
+						BB6145ED70C865804223AE82 /* NotificationPlannerTests.swift in Sources */,
 						B701444F1FD37BFF990767C8 /* SnoozePolicyTests.swift in Sources */,
 						FEB288038D62800EFA425AEC /* NotificationContentFactoryTests.swift in Sources */,
 						DD0220CAC954479D433762B3 /* VaultLockControllerTests.swift in Sources */,
@@ -367,6 +392,7 @@
 					buildActionMask = 2147483647;
 					files = (
 						09DCE046DEB26D9C6A2EACA2,
+						A3CE9D0EF11635A5D40E2CB1 /* NotificationSchedulerBudgetSecurityTests.swift in Sources */,
 						A1179102A070112E3EFDFA8D /* NotificationPrivacySecurityTests.swift in Sources */,
 						D1E02440C9F475D193EA484B /* LockLifecycleSecurityTests.swift in Sources */,
 					);

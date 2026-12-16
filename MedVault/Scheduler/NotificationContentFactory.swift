@@ -205,8 +205,9 @@ protocol NotificationRequestScheduling: AnyObject {
 }
 
 /// Production `NotificationRequestScheduling` over the system center.
+/// Also conforms to `NotificationCenterAccess` (see NotificationReconciler.swift).
 final class UserNotificationCenterRequestScheduler: NotificationRequestScheduling {
-    private let center: UNUserNotificationCenter
+    let center: UNUserNotificationCenter
 
     init(center: UNUserNotificationCenter = .current()) {
         self.center = center

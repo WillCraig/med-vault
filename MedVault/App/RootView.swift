@@ -13,11 +13,20 @@ import UIKit
 /// - `didEnterBackground` locks immediately and drops the vault session;
 /// - protected-data-unavailable also locks (fail closed).
 ///
+/// Notification reconcile (SPEC §5 / issue #6) runs opportunistically
+/// while unlocked — on unlock, foreground, and timezone change — and
+/// never while locked (a locked vault cannot be read). Edit/log
+/// triggers land with the domain flows that produce them (#15/#16).
+/// The production inputs provider is empty until the scheduling
+/// engine/domain (#8/#10) can materialize occurrences from the vault;
+/// reconcile then registers categories and cancels stale requests.
+///
 /// Layering: unlocked content at the back, the privacy cover above it
 /// whenever the snapshot must be obscured, and the lock gate on top
 /// while locked (the lock gate itself contains no medication data).
 struct RootView: View {
     @StateObject private var lockController: VaultLockController
+    @State private var reconciler: NotificationReconciler?
 
     init(lockController: VaultLockController? = nil) {
         // SwiftUI creates views on the main actor; the default controller
@@ -30,6 +39,13 @@ struct RootView: View {
             )
         }
         _lockController = StateObject(wrappedValue: controller)
+        _reconciler = State(wrappedValue: MainActor.assumeIsolated {
+            NotificationReconciler(
+                center: UserNotificationCenterRequestScheduler(),
+                inputsProvider: { NotificationPlanInputs() },
+                canReconcile: { controller.isUnlocked }
+            )
+        })
     }
 
     var body: some View {
@@ -55,9 +71,25 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             lockController.handleDidBecomeActive()
+            reconcile(.appBecameActive)
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataWillBecomeUnavailableNotification)) { _ in
             lockController.handleProtectedDataWillBecomeUnavailable()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            reconcile(.timeZoneChanged)
+        }
+        .onChange(of: lockController.state) { _, newState in
+            if newState == .unlocked {
+                reconcile(.vaultUnlocked)
+            }
+        }
+    }
+
+    private func reconcile(_ trigger: ReconcileTrigger) {
+        guard let reconciler, lockController.isUnlocked else { return }
+        Task {
+            _ = try? await reconciler.reconcile(trigger: trigger)
         }
     }
 }
