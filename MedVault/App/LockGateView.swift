@@ -31,6 +31,16 @@ struct LockGateView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
 
+            if showsCreateVault, controller.lockFailure == nil {
+                // First run: disclose the passcode consequence before
+                // the vault is created (SPEC §2–§3).
+                Text(passcodeDisclosureText)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("lockGate.creationDisclosure")
+            }
+
             failureMessage
 
             if controller.state == .authenticating {
@@ -39,7 +49,11 @@ struct LockGateView: View {
             }
 
             Button(unlockButtonTitle) {
-                Task { await controller.unlock() }
+                if showsCreateVault {
+                    Task { await controller.createVault() }
+                } else {
+                    Task { await controller.unlock() }
+                }
             }
             .buttonStyle(.borderedProminent)
             .disabled(controller.state == .authenticating)
@@ -49,14 +63,26 @@ struct LockGateView: View {
         .onAppear {
             // Prompt promptly on (re-)lock; the system Face ID/passcode
             // prompt is the unlock gate (SPEC §2). A later failure stays
-            // on this screen for an explicit retry.
-            if controller.state == .locked {
+            // on this screen for an explicit retry. On first run (no
+            // vault provisioned) there is nothing to unlock: wait for
+            // the explicit Create Vault tap, after the disclosure.
+            if controller.state == .locked, controller.isProvisioned {
                 Task { await controller.unlock() }
             }
         }
     }
 
+    /// First run: no vault exists yet, so the primary action creates
+    /// it (passcode-gated in the controller + session) instead of
+    /// attempting an unlock that cannot succeed.
+    private var showsCreateVault: Bool {
+        !controller.isProvisioned && !controller.isUnlocked
+    }
+
     private var unlockButtonTitle: String {
+        if showsCreateVault {
+            return controller.state == .authenticating ? "Creating…" : "Create Vault"
+        }
         switch controller.state {
         case .authenticating:
             return "Unlocking…"

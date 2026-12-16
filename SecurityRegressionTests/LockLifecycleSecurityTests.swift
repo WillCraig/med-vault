@@ -1,6 +1,7 @@
 // Copyright 2026 The MedVault contributors
 // SPDX-License-Identifier: Apache-2.0
 
+import LocalAuthentication
 import XCTest
 
 @testable import MedVault
@@ -31,11 +32,11 @@ private final class SecurityFakeAuthenticator: DeviceAuthenticating {
         passcodeAvailabilityResult
     }
 
-    func authenticate(reason: String) async throws {
+    func authenticate(reason: String) async throws -> LAContext {
         authenticateCallCount += 1
         switch behavior {
         case .success:
-            return
+            return LAContext()
         case .failure(let error):
             throw error
         case .suspended:
@@ -43,6 +44,7 @@ private final class SecurityFakeAuthenticator: DeviceAuthenticating {
                 suspendedContinuation = continuation
             }
         }
+        return LAContext()
     }
 
     func releaseSuspendedAuthentication() {

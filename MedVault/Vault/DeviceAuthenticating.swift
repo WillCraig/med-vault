@@ -52,9 +52,13 @@ protocol DeviceAuthenticating: AnyObject {
 
     /// Runs a `deviceOwnerAuthentication` evaluation.
     ///
+    /// - Returns: the `LAContext` that was just evaluated successfully.
+    ///   The vault session hands this context to the Secure Enclave
+    ///   unwrap so key use satisfies the Enclave ACL without a second
+    ///   system prompt for the same unlock (SPEC §2).
     /// - Throws: `DeviceAuthenticationError` on any failure. Never returns
     ///   successfully without a genuine biometric or passcode success.
-    func authenticate(reason: String) async throws
+    func authenticate(reason: String) async throws -> LAContext
 
     /// Cancels any in-flight evaluation (used when the app locks mid-prompt,
     /// e.g. on entering the background).
@@ -81,7 +85,7 @@ final class LocalAuthenticationDeviceAuthenticator: DeviceAuthenticating {
         return .cannotDetermine
     }
 
-    func authenticate(reason: String) async throws {
+    func authenticate(reason: String) async throws -> LAContext {
         let context = LAContext()
         activeContext = context
 
@@ -103,6 +107,7 @@ final class LocalAuthenticationDeviceAuthenticator: DeviceAuthenticating {
             guard success else {
                 throw DeviceAuthenticationError.authenticationFailed
             }
+            return context
         } catch let error as DeviceAuthenticationError {
             activeContext = nil
             throw error

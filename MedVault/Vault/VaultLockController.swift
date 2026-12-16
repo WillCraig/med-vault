@@ -3,6 +3,7 @@
 
 import Foundation
 import Combine
+import LocalAuthentication
 
 /// User-presentable lock failures. Every case is recoverable: the vault
 /// stays locked, nothing is created or overwritten, and the user can retry.
@@ -67,6 +68,9 @@ final class VaultLockController: ObservableObject {
     /// Localized reason shown by the system authentication prompt.
     static let unlockReason = "Unlock MedVault to view your medication record."
 
+    /// Localized reason for the first-run vault creation prompt.
+    static let createReason = "Create your MedVault vault. Your device passcode protects your vault key."
+
     init(authenticator: DeviceAuthenticating, unlocker: VaultSessionUnlocking) {
         self.authenticator = authenticator
         self.unlocker = unlocker
@@ -82,6 +86,13 @@ final class VaultLockController: ObservableObject {
             return failure
         }
         return nil
+    }
+
+    /// Whether a vault exists on this device (session layer decides).
+    /// The lock gate uses this to offer creation on first run instead
+    /// of an unlock that can never succeed.
+    var isProvisioned: Bool {
+        unlocker.isProvisioned
     }
 
     /// Attempts to unlock: passcode gate, then `deviceOwnerAuthentication`,
@@ -113,24 +124,12 @@ final class VaultLockController: ObservableObject {
         let attempt = unlockAttemptID
         state = .authenticating
 
+        let authenticationContext: LAContext
         do {
-            try await authenticator.authenticate(reason: Self.unlockReason)
+            authenticationContext = try await authenticator.authenticate(reason: Self.unlockReason)
         } catch let error as DeviceAuthenticationError {
             guard attempt == unlockAttemptID else { return }
-            switch error {
-            case .userCancelled:
-                state = .locked
-            case .authenticationFailed:
-                state = .failed(.authenticationFailed)
-            case .biometryLockout:
-                state = .failed(.biometryLockout)
-            case .passcodeNotSet:
-                state = .failed(.passcodeNotSet)
-            case .unavailable:
-                state = .failed(.authenticationUnavailable)
-            case .unknown:
-                state = .failed(.authenticationUnavailable)
-            }
+            state = Self.state(for: error)
             return
         } catch {
             guard attempt == unlockAttemptID else { return }
@@ -143,7 +142,7 @@ final class VaultLockController: ObservableObject {
         guard attempt == unlockAttemptID, state == .authenticating else { return }
 
         do {
-            try unlocker.unlock()
+            try unlocker.unlock(authenticationContext: authenticationContext)
         } catch {
             // Fail closed: recoverable error, still locked, vault file and
             // keys untouched. Never re-key, never fall back to plaintext.
@@ -153,6 +152,85 @@ final class VaultLockController: ObservableObject {
 
         state = .unlocked
         isSnapshotObscured = false
+    }
+
+    /// Creates the vault on first run (no vault provisioned yet), then
+    /// leaves the app unlocked.
+    ///
+    /// Reachable only while the session reports no vault exists; when a
+    /// vault is already provisioned this is a no-op, and the session
+    /// layer additionally refuses to create over an existing vault.
+    /// So creation can never overwrite or silently re-key a vault
+    /// (SPEC §1), and the unlock path above has no create operation.
+    /// Same passcode gate and recoverable-failure handling as `unlock()`.
+    func createVault() async {
+        switch state {
+        case .authenticating, .unlocked:
+            return
+        case .locked, .failed:
+            break
+        }
+
+        guard !unlocker.isProvisioned else { return }
+
+        switch authenticator.passcodeAvailability {
+        case .passcodeNotSet:
+            state = .failed(.passcodeNotSet)
+            return
+        case .cannotDetermine:
+            state = .failed(.passcodeStatusUnknown)
+            return
+        case .passcodeSet:
+            break
+        }
+
+        unlockAttemptID += 1
+        let attempt = unlockAttemptID
+        state = .authenticating
+
+        let authenticationContext: LAContext
+        do {
+            authenticationContext = try await authenticator.authenticate(reason: Self.createReason)
+        } catch let error as DeviceAuthenticationError {
+            guard attempt == unlockAttemptID else { return }
+            state = Self.state(for: error)
+            return
+        } catch {
+            guard attempt == unlockAttemptID else { return }
+            state = .failed(.authenticationUnavailable)
+            return
+        }
+
+        guard attempt == unlockAttemptID, state == .authenticating else { return }
+
+        do {
+            try unlocker.createVault(authenticationContext: authenticationContext)
+        } catch {
+            // Fail closed: still locked, nothing provisioned or
+            // overwritten. Never fall back to a software key.
+            state = .failed(.vaultUnavailable)
+            return
+        }
+
+        state = .unlocked
+        isSnapshotObscured = false
+    }
+
+    /// Maps an authentication failure onto the next lock state.
+    /// Cancellation returns to plain `.locked` (not an error state).
+    private static func state(for error: DeviceAuthenticationError) -> VaultLockState {
+        switch error {
+        case .userCancelled:
+            return .locked
+        case .authenticationFailed:
+            return .failed(.authenticationFailed)
+        case .biometryLockout:
+            return .failed(.biometryLockout)
+        case .passcodeNotSet:
+            return .failed(.passcodeNotSet)
+        case .unavailable, .unknown:
+            return .failed(.authenticationUnavailable)
+        }
     }
 
     /// Locks immediately and synchronously: cancels any in-flight prompt
