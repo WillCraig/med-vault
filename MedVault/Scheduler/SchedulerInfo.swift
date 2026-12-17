@@ -15,6 +15,14 @@ enum SchedulerInfo {
     /// Hard cap on pending local notification requests (SPEC budget).
     static let localNotificationRequestBudget = 56
 
+    /// Dose-notification sub-budget within the hard cap (SPEC §5:
+    /// target ≤48 dose + ≤8 refill/snooze reserve; system limit is 64,
+    /// MedVault never plans beyond 56).
+    static let maxDoseRequestBudget = 48
+
+    /// Reserve sub-budget for refill + snooze requests (SPEC §5).
+    static let maxReserveRequestBudget = 8
+
     /// Whether reminders are scheduled locally on this device only.
     static let usesLocalNotificationsOnly = true
 }

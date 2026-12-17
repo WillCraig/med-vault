@@ -22,6 +22,10 @@ See [SECURITY.md](SECURITY.md) for the current security posture. The full threat
 
 MedVault is **not medical advice**. It does not diagnose, treat, or recommend any medication or dosage. In v1 it explicitly **does not check drug interactions** (and may never). Always consult your clinician and pharmacist about your medications, their interactions, and your schedule, and do not rely on this app in place of professional medical advice. If you think you may have taken the wrong dose, contact your clinician, pharmacist, or poison control promptly.
 
+## Plain-language copy
+
+User-facing copy follows the [plain-language glossary and copy rules](docs/plain-language-glossary.md): security and medication terms, units spelled out, no Latin abbreviations, a grade 6–8 reading level, counts-first statistics phrasing, a banned shame and streak vocabulary list, and the claims MedVault never makes.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE). You may use, modify, and distribute the software under the terms of that license; see the `LICENSE` file for the full text.

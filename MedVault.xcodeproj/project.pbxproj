@@ -15,8 +15,18 @@
 		DBA6AD55B4A15BE2AEF32B86 /* TodayView.swift */ = {isa = PBXFileReference; path = TodayView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */ = {isa = PBXFileReference; path = VaultInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		925897945E2D46A9B06005AD /* VaultSession.swift */ = {isa = PBXFileReference; path = VaultSession.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		5187C1C8FD8E41D98B15DE50 /* WrappedDEKStore.swift */ = {isa = PBXFileReference; path = WrappedDEKStore.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		18A2F9546E264A15999E957F /* DataEncryptionKeyBox.swift */ = {isa = PBXFileReference; path = DataEncryptionKeyBox.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		F8880AA0B2EE4648B8B9A413 /* SecureEnclaveDEKWrapper.swift */ = {isa = PBXFileReference; path = SecureEnclaveDEKWrapper.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		998A4859BF13407F8C6711E9 /* DEKWrapping.swift */ = {isa = PBXFileReference; path = DEKWrapping.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		70C1BFAFACB5492D8E77F9E9 /* VaultKeyPolicy.swift */ = {isa = PBXFileReference; path = VaultKeyPolicy.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		79EBCAE59E524580A9798AE0 /* VaultError.swift */ = {isa = PBXFileReference; path = VaultError.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		3907B66E35CDBC5AEC3D3729 /* StoreInfo.swift */ = {isa = PBXFileReference; path = StoreInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		3659077215A444F095893392 /* CiphertextStore.swift */ = {isa = PBXFileReference; path = CiphertextStore.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		D4A1737EA0844E74A850C426 /* SealedRecord.swift */ = {isa = PBXFileReference; path = SealedRecord.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		87560FB7C1F7424E8F79727A /* RecordSealer.swift */ = {isa = PBXFileReference; path = RecordSealer.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		FC6A89CD257CC9F0BD1CFD4B /* DomainInfo.swift */ = {isa = PBXFileReference; path = DomainInfo.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
@@ -31,10 +41,14 @@
 		1EDBA645CF8650E3E0C6EC2C /* Info.plist */ = {isa = PBXFileReference; path = Info.plist; sourceTree = "<group>"; lastKnownFileType = text.plist.xml; };
 
 		E91B09E7D7D0D090AD3C50A9 /* MedVaultTests.swift */ = {isa = PBXFileReference; path = MedVaultTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		7C1BACAC4BE94891AC81DA36 /* CiphertextStoreTests.swift */ = {isa = PBXFileReference; path = CiphertextStoreTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		3368110D8D004ECCACB4537F /* VaultSessionTests.swift */ = {isa = PBXFileReference; path = VaultSessionTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		6BC9A4048C9F513CC06D4E32 /* MedVaultUITests.swift */ = {isa = PBXFileReference; path = MedVaultUITests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		CB3D48F1BBF855C6BD8749E5 /* SecurityRegressionTests.swift */ = {isa = PBXFileReference; path = SecurityRegressionTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		BA47D222918E48A3B3005A7A /* CiphertextStoreSecurityTests.swift */ = {isa = PBXFileReference; path = CiphertextStoreSecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		D32BA4258DD247D29A352117 /* VaultSessionSecurityTests.swift */ = {isa = PBXFileReference; path = VaultSessionSecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
 
 		B88899D63AF121A5E3FF15C7 /* System/Library/Frameworks/XCTest.framework */ = {isa = PBXFileReference; path = "System/Library/Frameworks/XCTest.framework"; sourceTree = SDKROOT; lastKnownFileType = wrapper.framework; };
 
@@ -51,8 +65,75 @@
 		93816323E1CEA91695BA73F3 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA6AD55B4A15BE2AEF32B86 /* TodayView.swift */; };
 
 		10E7905E84461753B753906B /* VaultInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8137C72A3B489CBF34DD5A /* VaultInfo.swift */; };
+		563A28300FB64681B590A261 /* VaultSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925897945E2D46A9B06005AD /* VaultSession.swift */; };
+		86F3BA8226E54063A72574ED /* WrappedDEKStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187C1C8FD8E41D98B15DE50 /* WrappedDEKStore.swift */; };
+		4410D85BBA5948D5AEB52686 /* DataEncryptionKeyBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18A2F9546E264A15999E957F /* DataEncryptionKeyBox.swift */; };
+		71A79BE0301A46038CFA2AFB /* SecureEnclaveDEKWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8880AA0B2EE4648B8B9A413 /* SecureEnclaveDEKWrapper.swift */; };
+		B39573BE321C4F73B01145F5 /* DEKWrapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 998A4859BF13407F8C6711E9 /* DEKWrapping.swift */; };
+		82B9FDCE80574F248CCCA65A /* VaultKeyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C1BFAFACB5492D8E77F9E9 /* VaultKeyPolicy.swift */; };
+		C11EE2FCFA3940D78E1D2AF5 /* VaultError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EBCAE59E524580A9798AE0 /* VaultError.swift */; };
+
+		2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */ = {isa = PBXFileReference; path = NotificationPlanner.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		7800CA7127E9B002DA2DB3AB /* NotificationPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */; };
+
+		211D42B0C708EAC468C8C099 /* NotificationReconciler.swift */ = {isa = PBXFileReference; path = NotificationReconciler.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		5D4BB10D6F250042F44C6AF9 /* NotificationReconciler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211D42B0C708EAC468C8C099 /* NotificationReconciler.swift */; };
+
+		D3E2C5624300646809BD788F /* NotificationPlannerTests.swift */ = {isa = PBXFileReference; path = NotificationPlannerTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		BB6145ED70C865804223AE82 /* NotificationPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3E2C5624300646809BD788F /* NotificationPlannerTests.swift */; };
+
+		866EB6E3C842DC2EA63058BE /* NotificationReconcilerTests.swift */ = {isa = PBXFileReference; path = NotificationReconcilerTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		C777D70232687E40C2056340 /* NotificationReconcilerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866EB6E3C842DC2EA63058BE /* NotificationReconcilerTests.swift */; };
+
+		EF2832C0C9214F36B94F30E4 /* NotificationSchedulerBudgetSecurityTests.swift */ = {isa = PBXFileReference; path = NotificationSchedulerBudgetSecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		A3CE9D0EF11635A5D40E2CB1 /* NotificationSchedulerBudgetSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF2832C0C9214F36B94F30E4 /* NotificationSchedulerBudgetSecurityTests.swift */; };
+
+
+		5E3D561639CD2DF58FCC36DB /* NotificationRequestID.swift */ = {isa = PBXFileReference; path = NotificationRequestID.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		90C9001198887F1756DB160C /* NotificationRequestID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E3D561639CD2DF58FCC36DB /* NotificationRequestID.swift */; };
+
+		6EEC6A44AB7BCE5C11801A82 /* NotificationContentFactory.swift */ = {isa = PBXFileReference; path = NotificationContentFactory.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		D343A2524D59FA2F91B8DC52 /* NotificationContentFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EEC6A44AB7BCE5C11801A82 /* NotificationContentFactory.swift */; };
+
+		EB64C5CB062EBD6824A882F3 /* SnoozePolicy.swift */ = {isa = PBXFileReference; path = SnoozePolicy.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		D21871EB5C7EFC3912C7E74E /* SnoozePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB64C5CB062EBD6824A882F3 /* SnoozePolicy.swift */; };
+
+		83EBA3B1F06D7F4904A8E3E2 /* NotificationResponseHandler.swift */ = {isa = PBXFileReference; path = NotificationResponseHandler.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		7F43F84ECAAC45CDB1A1981C /* NotificationResponseHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EBA3B1F06D7F4904A8E3E2 /* NotificationResponseHandler.swift */; };
+
+		FF02191F5FCA88E6D4CCDFDE /* NotificationContentFactoryTests.swift */ = {isa = PBXFileReference; path = NotificationContentFactoryTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		FEB288038D62800EFA425AEC /* NotificationContentFactoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF02191F5FCA88E6D4CCDFDE /* NotificationContentFactoryTests.swift */; };
+
+		B89521F134F93DBA3FD91BC7 /* SnoozePolicyTests.swift */ = {isa = PBXFileReference; path = SnoozePolicyTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		B701444F1FD37BFF990767C8 /* SnoozePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89521F134F93DBA3FD91BC7 /* SnoozePolicyTests.swift */; };
+
+		2FF77FA5C51D6CF0EDE63952 /* NotificationPrivacySecurityTests.swift */ = {isa = PBXFileReference; path = NotificationPrivacySecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		A1179102A070112E3EFDFA8D /* NotificationPrivacySecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF77FA5C51D6CF0EDE63952 /* NotificationPrivacySecurityTests.swift */; };
+
+
+		847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */ = {isa = PBXFileReference; path = DeviceAuthenticating.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		777CEC3ED5380D0DC516FCAA /* DeviceAuthenticating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */; };
+
+		697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */ = {isa = PBXFileReference; path = VaultSessionUnlocking.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		1E4E17E97652EB50905E889B /* VaultSessionUnlocking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */; };
+
+		0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */ = {isa = PBXFileReference; path = VaultLockController.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		C866AC4B5B1FD73368890D7D /* VaultLockController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */; };
+
+		D3700D90BF65B65F99FBD900 /* PrivacyCoverView.swift */ = {isa = PBXFileReference; path = PrivacyCoverView.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		8CCB9DEEE288591792E0D0D5 /* PrivacyCoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3700D90BF65B65F99FBD900 /* PrivacyCoverView.swift */; };
+
+		44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */ = {isa = PBXFileReference; path = VaultLockControllerTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		DD0220CAC954479D433762B3 /* VaultLockControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */; };
+
+		ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */ = {isa = PBXFileReference; path = LockLifecycleSecurityTests.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+		D1E02440C9F475D193EA484B /* LockLifecycleSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */; };
+
 
 		69FD0880455BADC6FAE810F4 /* StoreInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3907B66E35CDBC5AEC3D3729 /* StoreInfo.swift */; };
+		BF5280010927484AA2035DEE /* CiphertextStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3659077215A444F095893392 /* CiphertextStore.swift */; };
+		BCC1868E79814A57BDA653E7 /* SealedRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A1737EA0844E74A850C426 /* SealedRecord.swift */; };
+		546C768A7A6544FAB8B5A7D7 /* RecordSealer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87560FB7C1F7424E8F79727A /* RecordSealer.swift */; };
 
 		AB40AC59934C4EAC764D2F4C /* DomainInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6A89CD257CC9F0BD1CFD4B /* DomainInfo.swift */; };
 
@@ -65,10 +146,14 @@
 		2FED03C4AEF58C8255918F14 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 84C3E35D56C9BD1FF51FFB34 /* PrivacyInfo.xcprivacy */; };
 
 		CCFFAB71D1A986CE989CC88A /* MedVaultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91B09E7D7D0D090AD3C50A9 /* MedVaultTests.swift */; };
+		F8641966FCA34141BEFD94DC /* CiphertextStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1BACAC4BE94891AC81DA36 /* CiphertextStoreTests.swift */; };
+		9C9D28A83DFA4B07B05C7399 /* VaultSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3368110D8D004ECCACB4537F /* VaultSessionTests.swift */; };
 
 		1A65C2721FD27C09245A68F0 /* MedVaultUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC9A4048C9F513CC06D4E32 /* MedVaultUITests.swift */; };
 
 		09DCE046DEB26D9C6A2EACA2 /* SecurityRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3D48F1BBF855C6BD8749E5 /* SecurityRegressionTests.swift */; };
+		3246AADFB7E448D5981C24AE /* CiphertextStoreSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA47D222918E48A3B3005A7A /* CiphertextStoreSecurityTests.swift */; };
+		0B67A31E6BEE4143B7694D99 /* VaultSessionSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32BA4258DD247D29A352117 /* VaultSessionSecurityTests.swift */; };
 
 		7ECC612EB273EC77C9D70102 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B88899D63AF121A5E3FF15C7 /* XCTest.framework */; };
 
@@ -92,6 +177,7 @@
 						167D3D75F65F2D3B2AA3C19C,
 						D7E85BCE4D54DB83AD3C3FEF,
 						DBA6AD55B4A15BE2AEF32B86,
+						D3700D90BF65B65F99FBD900 /* PrivacyCoverView.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -101,6 +187,16 @@
 					path = Vault;
 					children = (
 						AF8137C72A3B489CBF34DD5A,
+						925897945E2D46A9B06005AD,
+						5187C1C8FD8E41D98B15DE50,
+						18A2F9546E264A15999E957F,
+						F8880AA0B2EE4648B8B9A413,
+						998A4859BF13407F8C6711E9,
+						70C1BFAFACB5492D8E77F9E9,
+						79EBCAE59E524580A9798AE0,
+						0B88DFE24B5D1DDE4D0F8861 /* VaultLockController.swift */,
+						697FC0FD46E0C59987BB19F7 /* VaultSessionUnlocking.swift */,
+						847681DB9F42494CD7FA3596 /* DeviceAuthenticating.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -110,6 +206,9 @@
 					path = Store;
 					children = (
 						3907B66E35CDBC5AEC3D3729,
+						3659077215A444F095893392,
+						D4A1737EA0844E74A850C426,
+						87560FB7C1F7424E8F79727A,
 					);
 					sourceTree = "<group>";
 				};
@@ -128,6 +227,12 @@
 					path = Scheduler;
 					children = (
 						8CE0D93F8D63AE3585AA66AF,
+						211D42B0C708EAC468C8C099 /* NotificationReconciler.swift */,
+						2D6C734563CB303F8437C1F8 /* NotificationPlanner.swift */,
+						83EBA3B1F06D7F4904A8E3E2 /* NotificationResponseHandler.swift */,
+						EB64C5CB062EBD6824A882F3 /* SnoozePolicy.swift */,
+						6EEC6A44AB7BCE5C11801A82 /* NotificationContentFactory.swift */,
+						5E3D561639CD2DF58FCC36DB /* NotificationRequestID.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -163,6 +268,13 @@
 					path = MedVaultTests;
 					children = (
 						E91B09E7D7D0D090AD3C50A9,
+						7C1BACAC4BE94891AC81DA36,
+						3368110D8D004ECCACB4537F,
+						866EB6E3C842DC2EA63058BE /* NotificationReconcilerTests.swift */,
+						D3E2C5624300646809BD788F /* NotificationPlannerTests.swift */,
+						B89521F134F93DBA3FD91BC7 /* SnoozePolicyTests.swift */,
+						FF02191F5FCA88E6D4CCDFDE /* NotificationContentFactoryTests.swift */,
+						44C97830956D75881E17EFC8 /* VaultLockControllerTests.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -181,6 +293,11 @@
 					path = SecurityRegressionTests;
 					children = (
 						CB3D48F1BBF855C6BD8749E5,
+						BA47D222918E48A3B3005A7A,
+						D32BA4258DD247D29A352117,
+						EF2832C0C9214F36B94F30E4 /* NotificationSchedulerBudgetSecurityTests.swift */,
+						2FF77FA5C51D6CF0EDE63952 /* NotificationPrivacySecurityTests.swift */,
+						ED81601AC74433A38004A324 /* LockLifecycleSecurityTests.swift */,
 					);
 					sourceTree = "<group>";
 				};
@@ -219,9 +336,29 @@
 						CA9C0A282B2BBA54A78950F3,
 						93816323E1CEA91695BA73F3,
 						10E7905E84461753B753906B,
+						563A28300FB64681B590A261,
+						86F3BA8226E54063A72574ED,
+						4410D85BBA5948D5AEB52686,
+						71A79BE0301A46038CFA2AFB,
+						B39573BE321C4F73B01145F5,
+						82B9FDCE80574F248CCCA65A,
+						C11EE2FCFA3940D78E1D2AF5,
+						8CCB9DEEE288591792E0D0D5 /* PrivacyCoverView.swift in Sources */,
+						C866AC4B5B1FD73368890D7D /* VaultLockController.swift in Sources */,
+						1E4E17E97652EB50905E889B /* VaultSessionUnlocking.swift in Sources */,
+						777CEC3ED5380D0DC516FCAA /* DeviceAuthenticating.swift in Sources */,
 						69FD0880455BADC6FAE810F4,
+						BF5280010927484AA2035DEE,
+						BCC1868E79814A57BDA653E7,
+						546C768A7A6544FAB8B5A7D7,
 						AB40AC59934C4EAC764D2F4C,
 						0FADB6B9ADB04078BB54855C,
+						5D4BB10D6F250042F44C6AF9 /* NotificationReconciler.swift in Sources */,
+						7800CA7127E9B002DA2DB3AB /* NotificationPlanner.swift in Sources */,
+						7F43F84ECAAC45CDB1A1981C /* NotificationResponseHandler.swift in Sources */,
+						D21871EB5C7EFC3912C7E74E /* SnoozePolicy.swift in Sources */,
+						D343A2524D59FA2F91B8DC52 /* NotificationContentFactory.swift in Sources */,
+						90C9001198887F1756DB160C /* NotificationRequestID.swift in Sources */,
 						7498902FC373B8762D5D1486,
 					);
 					runOnlyForDeploymentPostprocessing = 0;
@@ -250,6 +387,13 @@
 					buildActionMask = 2147483647;
 					files = (
 						CCFFAB71D1A986CE989CC88A,
+						F8641966FCA34141BEFD94DC,
+						9C9D28A83DFA4B07B05C7399,
+						C777D70232687E40C2056340 /* NotificationReconcilerTests.swift in Sources */,
+						BB6145ED70C865804223AE82 /* NotificationPlannerTests.swift in Sources */,
+						B701444F1FD37BFF990767C8 /* SnoozePolicyTests.swift in Sources */,
+						FEB288038D62800EFA425AEC /* NotificationContentFactoryTests.swift in Sources */,
+						DD0220CAC954479D433762B3 /* VaultLockControllerTests.swift in Sources */,
 					);
 					runOnlyForDeploymentPostprocessing = 0;
 				};
@@ -302,6 +446,11 @@
 					buildActionMask = 2147483647;
 					files = (
 						09DCE046DEB26D9C6A2EACA2,
+						3246AADFB7E448D5981C24AE,
+						0B67A31E6BEE4143B7694D99,
+						A3CE9D0EF11635A5D40E2CB1 /* NotificationSchedulerBudgetSecurityTests.swift in Sources */,
+						A1179102A070112E3EFDFA8D /* NotificationPrivacySecurityTests.swift in Sources */,
+						D1E02440C9F475D193EA484B /* LockLifecycleSecurityTests.swift in Sources */,
 					);
 					runOnlyForDeploymentPostprocessing = 0;
 				};
