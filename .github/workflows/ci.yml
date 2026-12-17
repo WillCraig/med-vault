@@ -15,7 +15,11 @@ on:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded PR runs, but never a push to main: 3 of the first 20 CI
+  # runs were pushes to main cancelled mid-run by the next push (runs #8, #10,
+  # #11), leaving those commits with no completed verification. PRs still
+  # cancel superseded runs on the same ref.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
